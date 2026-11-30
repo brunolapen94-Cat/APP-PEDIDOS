@@ -30,6 +30,7 @@ const SUPERVISORES = {"175103":["HERRERA, LUCAS EDUARDO","LHERRERA@personal.com.
 TECNICOS.push([{"nombre":"MIRAS DARIO","legajo":"583964","almacen":"N034","patente":"AF580HL","supervisor":"HERRERA, LUCAS EDUARDO","mail":"LHERRERA@personal.com.ar"},{"nombre":"H�ctor Fabi�n Mor�n","legajo":"180030","almacen":"S058","patente":"NXG254","supervisor":"FERRER, DAMIAN ALBERTO","mail":"DFERRER@personal.com.ar"},{"nombre":"Alejandro Roberto Nolli","legajo":"569587","almacen":"S047","patente":"AC447EU","supervisor":"FERRER, DAMIAN ALBERTO","mail":"DFERRER@personal.com.ar"},{"nombre":"Daniel Ezequiel Medina","legajo":"577466","almacen":"N035","patente":"AC194VH","supervisor":"FERRER, DAMIAN ALBERTO","mail":"DFERRER@personal.com.ar"},{"nombre":"Diego Gustavo Carpio","legajo":"600180","almacen":"S065","patente":"AF622VW","supervisor":"SCALENGHE, GUILLERMO TOMAS","mail":"GTScalenghe@personal.com.ar"}]);
 TECNICOS.forEach(t=>{const s=SUPERVISORES[t.legajo];if(s){t.supervisor=s[0];t.mail=s[1]}});{const t=TECNICOS.find(x=>x.legajo==="600192");if(t)t.patente="PCF409"}
 const MAT_BY_ID = new Map(MATS.map(m=>[m.id,m]));
+["170900004","170900005","170900013","180200012"].forEach(id=>{const m=MAT_BY_ID.get(id);if(m)m.r=1});
 const ALM_BY_KEY = new Map(ALMS.map(a=>[a.key,a]));
 const ALM_BY_CODE = new Map(ALMS.map(a=>[a.almacen||a.alm,a]));
 let STOCK = {}, stockActualizado = '', pedido = {}, selTec = null, selAlm = null, almStock = {}, pedidoTipo = 'service', ultimoMailto = '', ultimoCuerpo = '';
