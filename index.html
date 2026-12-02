@@ -12,8 +12,22 @@ body:not(.logged-in)>.top,body:not(.logged-in)>.screen:not(#login-screen),body:n
 .mail-table td:nth-child(2){text-align:right;font-weight:800;white-space:nowrap}.mail-table td:nth-child(3){text-align:left;font-weight:400;white-space:nowrap}
 .mail-table th,.mail-table td{border:1px solid var(--line2)}.mail-table th{background:var(--panel2)}.mail-table td:nth-child(2){text-align:left;font-weight:400;white-space:normal}.mail-table td:nth-child(3){text-align:right;font-weight:800;white-space:nowrap}.mail-table td:nth-child(4){white-space:nowrap}
 </style>
+<style>
+#splash-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:var(--bg);opacity:1;visibility:visible;transition:opacity .24s ease,visibility .24s ease}
+#splash-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-content{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.splash-icon{width:58px;height:58px;color:var(--green);margin-bottom:24px}
+.splash-title{font-size:22px;line-height:1.2;font-weight:800;color:var(--text)}
+.splash-subtitle{margin-top:9px;font-size:14px;color:var(--muted)}
+.splash-progress{width:min(100%,320px);height:5px;margin-top:42px;overflow:hidden;border-radius:99px;background:var(--line)}
+.splash-progress span{display:block;width:35%;height:100%;border-radius:inherit;background:var(--green);animation:splash-loading 1.15s ease-in-out infinite}
+.splash-status{margin-top:13px;font-size:12px;color:var(--muted)}
+@keyframes splash-loading{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+@media(prefers-reduced-motion:reduce){#splash-screen{transition:none}.splash-progress span{animation:none;width:55%}}
+</style>
 </head>
 <body>
+<div id="splash-screen" role="status" aria-live="polite"><div class="splash-content"><svg class="splash-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M20 12h24a5 5 0 0 1 5 5v4h5a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M25 8h14a4 4 0 0 1 4 4v7H21v-7a4 4 0 0 1 4-4ZM23 31l3 3 6-7M23 43l3 3 6-7M37 30h11M37 42h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="m39 47 8-5 9 5-9 5-8-5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M39 47v8l8 5 9-5v-8M47 52v8" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><div class="splash-title">Pedido de Materiales</div><div class="splash-subtitle">Sistema de pedidos</div><div class="splash-progress" role="progressbar" aria-label="Cargando"><span></span></div><div class="splash-status">Cargando...</div></div></div>
 <section class="screen active" id="login-screen"><div class="info-card" style="margin-top:0"><div class="info-title">Pedido de Materiales</div><div class="section-head" style="font-size:20px;margin:12px 0 6px">Ingresá a tu cuenta</div><div class="hint" style="margin:0 0 18px">Usá tu legajo para iniciar el pedido de tu almacén.</div><div class="field"><label class="label" for="login-legajo">Legajo</label><input class="input" id="login-legajo" inputmode="numeric" autocomplete="username" placeholder="Ingresá tu legajo"></div><div class="field"><label class="label" for="login-password">Contraseña</label><input class="input" id="login-password" type="password" autocomplete="current-password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')iniciarSesion()"></div><div id="login-error" role="alert" style="display:none;color:var(--red);font-size:13px;margin:8px 0"></div><button class="primary" type="button" onclick="iniciarSesion()">Ingresar →</button></div><div style="margin:18px 16px 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.5">¿Tenés un comentario o sugerencia de mejora?<br><a href="mailto:blapenta@personal.com.ar" style="color:var(--green);text-decoration:none">blapenta@personal.com.ar</a></div></section>
 <header class="top"><div class="top-row"><button class="menu" type="button" aria-label="Volver al inicio" onclick="goHome()">⌂</button><div><div class="title" id="top-title">Pedido de Materiales</div><div class="sub" id="top-sub">sistema activo</div></div><div class="step" id="step-label">1 de 3</div></div><div class="bar"><div class="bar-fill" id="bar-fill"></div></div></header>
 <section class="screen" id="sc1"><div class="field"><label class="label">Almacén</label><select class="select" id="inp-alm" onchange="almacenManual()" disabled><option value="">Seleccioná tu almacén</option></select></div><div class="field" id="tech-field" hidden><label class="label" for="inp-tech-select">Técnico</label><select class="select" id="inp-tech-select" onchange="tecnicoSeleccionado()"><option value="">Seleccioná tu nombre</option></select></div><div class="field"><label class="label">Tipo de pedido</label><div class="mode-grid"><button class="mode-btn on" id="mode-service" onclick="setPedidoTipo('service')" type="button">Service<span>Instalación y atención técnica</span></button><button class="mode-btn" id="mode-redes" onclick="setPedidoTipo('redes')" type="button">Redes<span>Materiales de red y planta</span></button></div></div><input id="inp-tec" type="hidden"><div class="suggest" id="tec-suggest"></div><div class="info-card" id="info-card"><div class="info-title">Datos seleccionados</div><div class="kv"><span>Técnico</span><span id="i-tec">No informado</span></div><div class="kv"><span>Legajo</span><span id="i-leg">No informado</span></div><div class="kv"><span>Almacén</span><span id="i-alm">-</span></div><div class="kv"><span>Patente</span><span id="i-pat">-</span></div></div><button class="primary" id="btn1" onclick="goSearch()" disabled>Continuar →</button></section>
@@ -43,6 +57,9 @@ function patenteFromAlm(){if(selTec&&selTec.patente)return selTec.patente;const 
 function almPat(){const a=almCode();const p=patenteFromAlm();return a ? a+(p?' - '+p:'') : 'No informado'}
 function tecnicoNombre(){return selTec?.nombre || document.getElementById('inp-tec').value.trim() || 'No informado'}
 function legajo(){return selTec?.legajo || 'No informado'}
+const SPLASH_STARTED_AT=performance.now();
+function cerrarSplash(){const splash=document.getElementById('splash-screen');if(!splash||splash.dataset.closing)return;splash.dataset.closing='true';const delay=Math.max(0,550-(performance.now()-SPLASH_STARTED_AT));setTimeout(()=>{splash.classList.add('is-hidden');setTimeout(()=>splash.remove(),250)},delay)}
+setTimeout(cerrarSplash,2500);
 async function cargarStock(){try{const r=await fetch('stock.json?v='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();STOCK=j.stock||{};stockActualizado=j.actualizado||''}}catch(e){}pintarStockFecha()}
 function pintarStockFecha(){document.getElementById('stock-date').textContent=stockActualizado?'Stock actualizado: '+stockActualizado:''}
 function tipoLabel(){return pedidoTipo==='redes'?'Redes':'Service'}
@@ -87,7 +104,7 @@ function enviar(){const destino=String(selTec?.mail||'').trim();if(!destino){ale
 function abrirMail(){if(!ultimoMailto)return;if(ultimoMailto.length>1800){alert('El pedido es largo. Usá Copiar y pegalo en Outlook.');return}location.href=ultimoMailto}
 async function copiarPedido(){try{await navigator.clipboard.writeText(filasSap());alert('Tabla copiada. Pegala en SAP o en una planilla para mantener las columnas.')}catch(e){alert('No se pudo copiar automáticamente. Podés abrir el mail y copiar los datos desde allí.')}}
 function reset(){pedido={};pedidoTipo='service';document.getElementById('inp-q').value='';document.getElementById('inp-notas').value='';setPedidoTipo('service');actualizarDatos();goScreen(1)}
-cargarStock();actualizarDatos();
+cargarStock().finally(cerrarSplash);actualizarDatos();
 </script>
 </body>
 </html>
